@@ -1,0 +1,442 @@
+html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adane Belay | Civil Engineer & Quantity Surveyor Portfolio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #2d3748;
+        }
+        header {
+            background-color: #1a202c;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+            letter-spacing: 0.5px;
+        }
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            color: #cbd5e0;
+        }
+        nav {
+            background-color: #2d3748;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 12px 5px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            gap: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 14px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        nav a:hover, nav a.active {
+            background-color: #3182ce;
+            color: white;
+        }
+        .section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: none; 
+        }
+        .section.active {
+            display: block; 
+        }
+        .hero {
+            background: linear-gradient(135deg, #ebf8ff 0%, #cee8ff 100%);
+            text-align: center;
+            padding: 50px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .hero h2 {
+            color: #2b6cb0;
+            font-size: 28px;
+            margin: 0 0 15px 0;
+        }
+        .hero p {
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto 20px auto;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+        h2.section-title {
+            color: #1a202c;
+            border-bottom: 3px solid #3182ce;
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .item-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+        }
+        .item-card h3 {
+            margin-top: 0;
+            color: #2b6cb0;
+            font-size: 18px;
+        }
+        .item-card ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+        .item-card li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .experience-block {
+            border-left: 4px solid #3182ce;
+            padding-left: 15px;
+            margin-bottom: 30px;
+        }
+        .experience-block h3 {
+            margin: 0 0 5px 0;
+            font-size: 18px;
+            color: #2d3748;
+        }
+        .experience-block span {
+            display: block;
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .experience-block p {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background-color: #edf2f7;
+            color: #2d3748;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .btn {
+            background-color: #3182ce;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: #2b6cb0;
+        }
+        .btn-submit {
+            width: 100%;
+            background-color: #1a202c;
+        }
+        .btn-submit:hover {
+            background-color: #2d3748;
+        }
+        .contact-info-block {
+            background-color: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 25px;
+        }
+        .contact-info-block p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        .contact-info-block strong {
+            color: #2b6cb0;
+        }
+        footer {
+            background-color: #1a202c;
+            color: #cbd5e0;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Adane Belay</h1>
+        <p>Civil Engineer & Quantity Surveyor</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav>
+        <a onclick="showTab('home')" id="tab-home" class="active">Home</a>
+        <a onclick="showTab('experience')" id="tab-experience">Professional Background</a>
+        <a onclick="showTab('services')" id="tab-services">Freelance Services</a>
+        <a onclick="showTab('samples')" id="tab-samples">Takeoff Samples</a>
+        <a onclick="showTab('contact')" id="tab-contact">Submit Drawings & Contact</a>
+    </nav>
+
+    <!-- Home Tab -->
+    <div id="home" class="section active">
+        <section class="hero">
+            <h2>Accurate Construction Material Takeoffs & Pricing Lists</h2>
+            <p>Providing independent structural quantity estimation, detailed material log breakouts, and precise cost verification from 2D structural PDF drawings to keep your construction project budgets accurate.</p>
+            <button class="btn" onclick="showTab('services')">View My Services</button>
+        </section>
+        <br>
+        <div class="container">
+            <h2 class="section-title">Core Capabilities</h2>
+            <p>Welcome to my professional engineering desk. I focus on bridging on-site construction management logic with clear office desk quantity surveying. Navigating through this single-page workbench, you can review my past field project tracking roles, explore my structured remote freelance estimating services, or view a direct example of my structural take-off logging layout.</p>
+        </div>
+    </div>
+
+    <!-- Background Tab -->
+    <div id="experience" class="section">
+        <div class="container">
+            <h2 class="section-title">Field & Estimation History</h2>
+            
+            <div class="experience-block">
+                <h3>Independent Quantity Surveying & Subcontracting</h3>
+                <span>March 2023 – July 2025</span>
+                <p>Managed independent site measurements and material procurement logs for residential houses and specialized water works. Prepared accurate Bill of Quantities (BOQ) and structured tender files directly from project blueprint layouts.</p>
+            </div>
+            
+            <div class="experience-block">
+                <h3>Infrastructure Engineer | Lowland Livelihood Resilience Project (LLRP)</h3>
+                <span>District Operations Specialist</span>
+                <p>Supervised and tracked engineering compliance steps for rural structural developments across multiple districts, verifying that site dimensions met design manual targets before clearing stage approvals.</p>
+            </div>
+            
+            <div class="experience-block">
+                <h3>Shelter Infrastructure Officer | Development Expertise Center (DEC)</h3>
+                <span>UNHCR Partner Program</span>
+                <p>Directed emergency shelter design tasks and rapid timber/corrugated metal structure layouts under short timelines, managing field crew logistics and matching actual structural output with target material counts.</p>
+            </div>
+            
+            <div class="experience-block">
+                <h3>MST Engineer | Pastoral Community Development Project (PCDP)</h3>
+                <span>4-Woreda Operations Framework</span>
+                <p>Organized community-led infrastructure builds, guiding the complete execution of primary school units, local health posts, rural gravel links, and public water supply systems from initial clearing to final site handovers.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Freelance Services Tab -->
+    <div id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Remote Estimating Solutions</h2>
+            <div class="grid-layout">
+                <div class="item-card">
+                    <h3>2D PDF Material Takeoffs</h3>
+                    <ul>
+                        <li>Precise digital scale setup for structural and architectural drawings.</li>
+                        <li>Exact volume math for structural concrete slabs, columns, and foundations.</li>
+                        <li>Detailed surface area counts for masonry, plaster, and exterior paint finishes.</li>
+                    </ul>
+                </div>
+
+                <div class="item-card">
+                    <h3>Bill of Quantities (BOQ) Setup</h3>
+                    <ul>
+                        <li>Organizing materials into clear, standard trade divisions.</li>
+                        <li>Structuring item numbers, unit types, and itemized descriptions.</li>
+                        <li>Delivering clean, open Excel files ready for immediate vendor pricing.</li>
+                    </ul>
+                </div>
+
+                <div class="item-card">
+                    <h3>Site Verification Checks</h3>
+                    <ul>
+                        <li>Matching on-site actual measurements with theoretical blueprint scales.</li>
+                        <li>Identifying material variance to prevent job site shortages or waste.</li>
+                        <li>Providing standard cost-benefit lookups for structural framing options.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Takeoff Samples Tab -->
+    <div id="samples" class="section">
+        <div class="container">
+            <h2 class="section-title">Structural Estimation Layout Sample</h2>
+            <p>Below is a sample of how I structure concrete and masonry quantities from 2D architectural prints into formatted sheets:</p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item No</th>
+                            <th>Description of Works</th>
+                            <th>Unit</th>
+                            <th>Quantity</th>
+                            <th>Deductions / Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1.1</td>
+                            <td>C-25 Structural Concrete for Foundation Footings</td>
+                            <td>m³</td>
+                            <td>45.80</td>
+                            <td>Net volume excluding rebar displacement</td>
+                        </tr>
+                        <tr>
+                            <td>1.2</td>
+                            <td>20cm Thick Solid Concrete Block (HCB) Masonry</td>
+                            <td>m²</td>
+                            <td>185.20</td>
+                            <td>Door and window structural openings deducted</td>
+                        </tr>
+                        <tr>
+                            <td>1.3</td>
+                            <td>Sieved Sand Plaster (Fino Finish) to Interior Walls</td>
+                            <td>m²</td>
+                            <td>370.40</td>
+                            <td>Applied 2 coats over smooth backing plaster</td>
+                        </tr>
+                        <tr>
+                            <td>1.4</td>
+                            <td>Exterior Weather-Resistant Facade Paint Work</td>
+                            <td>m²</td>
+                            <td>4,437.00</td>
+                            <td>Calculated via precision exterior scaffolding drops</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Drawings & Contact Tab -->
+    <div id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact & Project Estimation Request</h2>
+            
+            <!-- Direct Contact Information Block -->
+            <div class="contact-info-block">
+                <p><strong>Direct Email:</strong> adane.belay.ce@gmail.com</p>
+                <p><strong>Phone Number:</strong> +251 911 000000</p>
+                <p><strong>Location Desk:</strong> Addis Ababa, Ethiopia</p>
+            </div>
+
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Your project details have been recorded.');">
+                <div class="form-group">
+                    <label>Your Name / Construction Firm</label>
+                    <input type="text" placeholder="Enter full name or corporate name" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Contact Email</label>
+                    <input type="email" placeholder="Enter active email address" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Phone Number</label>
+                    <input type="tel" placeholder="Enter active phone number" required>
+                </div>
+                <div class="form-group">
+                    <label>Project Scope & Drawing Link</label>
+                    <textarea rows="5" placeholder="Please paste a link to your Google Drive/Dropbox PDF files, and list specific items you want included in the takeoff (e.g., Concrete, Masonry, Finishes)..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-submit">Submit Details for Review</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Adane Belay. Professional Portfolio Layout. Built on Android/TrebEdit Core Framework.</p>
+    </footer>
+
+    <!-- Single-Page Layout Navigation Logic -->
+    <script>
+        function showTab(tabId) {
+            // Hide all tabs
+            var sections = document.getElementsByClassName('section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+            
+            // Show target tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Manage active link colors
+            var tabs = document.querySelectorAll('nav a');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            if(document.getElementById('tab-' + tabId)) {
+                document.getElementById('tab-' + tabId).classList.add('active');
+            }
+            // Scroll safely to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>"""
+
+with open("index.html", "w") as f:
+    f.write(html_content)
+print("File successfully created.")
